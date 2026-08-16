@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+   <title>exercise:1</title>
+<style>
+  #q1{
+  color:white;
+  justify-content:center;
+  align-items: center;
+}
+#a{
+  height:40px; width: 130px;
+  position: relative;
+  top:15px; right: 30px;
+  border-radius: 15%;
+  border-block-color: grey;
+font-family: Arial, sans-serif; 
+font-style: italic;
+font-weight: bold;  
+}
+#b{
+  height:40px; width: 130px;
+  position: relative;
+  top: 15px; left:10px;
+  border-radius: 15%;
+font-family: Arial, sans-serif; 
+font-style: italic;
+font-weight: bold;  
+}
+#c1{
+   height:40px; width: 140px;
+   position: relative;
+   top:50px; right:30px;
+   border-radius: 15%;
+font-family: Arial, sans-serif; 
+font-style: italic;
+font-weight: bold;  
+}
+#d{
+  height:40px; width: 130px;
+position: relative;
+  top: 50px;
+border-radius: 15%;
+font-family: Arial, sans-serif; 
+font-style: italic;
+font-weight: bold;  }
+#u{
+
+  position: absolute;
+  top: 300px; right:2.5px;
+  height: 400px;width: 320px;
+}
+#whole{
+      background-image: url("IMG_20260718_161030.png");
+    background-size: cover;
+    background-position: top;
+    background-repeat: no-repeat;
+}
+#k{
+  position:relative;
+  z-index: 1;
+  color:white;
+  top: 65px; left: 296px;
+font-family: Arial, sans-serif; 
+font-style: italic;
+font-weight: bold;  
+  height:10px;
+  width:10px;
+  font-size: 20px;
+}
+#s{
+  color:gold;
+  position: relative;
+  left: 70px;
+  top:40px;
+  font-size: 20px;
+}
+#box{
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+}
+
+#bgVideo{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+#btn{
+    opacity: 0;
+    animation: showBtn 2s linear 4s forwards;
+
+    position: absolute;
+    top: 390px;
+    left: 75px;
+
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+  height: 50px; 
+}
+
+/* Resize the image */
+#btn img{
+    width: 240px;    /* Change this value */
+    height: auto;
+    display: block;
+}
+
+@keyframes showBtn{
+    to{
+        opacity: 1;
+    }
+}
+</style>
+</head>
+<body id="whole">
+    <p id="k"></p>
+    <span id="s"></span>
+<div id="u">
+  <p id="q1">Which of the following hormones is called the "emergency hormone"?</p>
+  <button id="a">A) Insulin</button>
+  <button id="b">
+    B) Thyroxine
+  </button>
+  <button id="c1">
+C) Adrenaline</button>
+  <button id="d">
+D) Glucagon</button>
+</div>
+  
+  <audio id="answerSound">
+  <source src="answer.mp3" type="audio/mpeg">
+  </audio>
+    <audio id="wrongSound">
+  <source src="Wrong answer.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Intro Screen -->
+<div id="box">
+    <video id="bgVideo" autoplay muted playsinline>
+        <source src="VID-q1.mp4" type="video/mp4">
+    </video>
+
+    <button id="btn"><img src="click btn.png"></button>
+</div>
+
+<audio id="bgMusic">
+    <source src="countdown.mp3" type="audio/mpeg">
+</audio>
+<script>
+  const para = document.getElementById("k");
+const correctBtn = document.getElementById("c1");
+
+// ====================
+// TIMER
+// ====================
+
+const introBox = document.getElementById("box");
+const introBtn = document.getElementById("btn");
+const bgMusic = document.getElementById("bgMusic");
+
+introBtn.onclick = function () {
+
+    introBox.style.display = "none";
+
+    setTimeout(() => {
+            bgMusic.play().catch(() => {});
+        }, 1000);
+
+    clock();
+ };
+function clock() {
+  
+    let count = 10;
+
+    const interval = setInterval(timer, 1000);
+
+    function timer() {
+        console.log(count);
+        para.textContent = count;
+        count--;
+    }
+
+    setTimeout(() => {
+        clearInterval(interval);
+
+        console.log("Time over");
+
+        // Show correct answer
+        correctBtn.style.backgroundColor = "green";
+        correctBtn.style.color = "white";
+
+        // Go to Question 2
+        setTimeout(() => {
+          
+            window.location.replace("question2.html");
+        }, 2000);
+
+    }, 11000);
+}
+
+
+// ====================
+// BUTTONS
+// ====================
+
+const btn1 = document.getElementById("a");
+const btn2 = document.getElementById("b");
+const btn3 = document.getElementById("c1");
+const btn4 = document.getElementById("d");
+
+const answer = document.getElementById("answerSound");
+const wrong = document.getElementById("wrongSound");
+  
+btn1.addEventListener("click", checkAnswer);
+btn2.addEventListener("click", checkAnswer);
+btn3.addEventListener("click", checkAnswer);
+btn4.addEventListener("click", checkAnswer);
+let answered = false;
+
+
+// ====================
+// CHECK ANSWER
+// ====================
+
+function checkAnswer(event) {
+  
+// Prevent clicking multiple answers
+    if (answered) return;
+
+    answered = true;
+
+    if (event.target.id === "c1") {
+
+        // Correct answer
+        btn3.style.backgroundColor = "green";
+        btn3.style.color = "white";
+answer.currentTime = 0; // Start from the beginning
+      answer.play().catch(() => {});
+        // Add 1 score
+        scoreboard();
+
+    } else {
+
+        // Wrong answer
+        event.target.style.backgroundColor = "red";
+        event.target.style.color = "white";
+wrong.play().catch(() => {});
+        // Show correct answer
+        btn3.style.backgroundColor = "green";
+        btn3.style.color = "white";
+      
+    }
+
+    // Go to Question 2
+    setTimeout(() => {
+        window.location.replace("question2.html");
+    }, 2000);
+}
+
+
+// ====================
+// SCORE
+// ====================
+
+// Get previous score from localStorage
+let score = Number(localStorage.getItem("s")) || 0;
+
+
+// Add score
+function scoreboard() {
+
+    score++;
+
+    // Save updated score
+    localStorage.setItem("s", score);
+
+    // Display score
+    document.getElementById("s").textContent = score;
+}
+</script>
+</body>

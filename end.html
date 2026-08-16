@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html>
+<head>
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>end page</title>
+  <style>
+body{
+    margin: 0;
+    overflow: hidden;
+}    #bak {
+  height: 400px;
+  width: 250px;
+  background: rgba(225,225,225,0.3);
+  backdrop-filter: blur(2px);
+  position: relative;
+  left: 70px;
+  top: 90px;
+  border-radius: 8px;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 3s ease-in;
+    }
+    /* Video Background */
+    #bgVideo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+/*stars display */
+    
+    #stars {
+      
+    display: flex;
+    position: absolute;
+    top: 190px;
+    left: 100px;
+    gap: 6px;
+    z-index: 1;
+    opacity: 0;
+    visibility: hidden;
+
+}
+    
+    #star1 {
+  transform: translateY(40px) rotate(-15deg);
+      font-size:40px;
+}
+
+#star2 {
+  transform: translateY(15px) rotate(-7deg);
+  font-size:40px;
+}
+
+#star3 {
+  transform: translateY(-20px);
+  font-size: 60px;
+  
+}
+
+#star4 {
+  transform: translateY(15px) rotate(7deg);
+  font-size:40px;
+}
+
+#star5 {
+  transform: translateY(45px) rotate(17deg);
+    font-size:40px;
+}
+  #stars {
+    position:absolute;
+    right:140px;
+  opacity: 0;
+  visibility: hidden;
+  
+  }
+ /*compliments*/
+    p{
+      position:absolute;
+      top:300px;
+    }
+    h1 {
+  margin-bottom: 3px;
+}
+
+    #box{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 999;
+}
+
+#bagvideo{
+    object-fit:cover;
+    height:100%;
+    width: 100%;
+}
+    #startBtn {
+    position: absolute;
+    left: 50%;
+    top: 68%;
+    transform: translateX(-45%);
+    z-index: 1000;
+    padding: 12px 24px;
+    font-size: 18px;
+    width:60%;
+       opacity: 0;
+    visibility: visible;
+}
+#menu{
+    position:absolute;
+    left:50%;
+    top:68%;
+    transform:translateX(-50%);
+    width:60%;
+    opacity:0;
+    visibility:hidden;
+    z-index:1000;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Video -->
+  <video id="bgVideo"muted playsinline>
+    <source src="VID-end.mp4" type="video/mp4">
+  </video>
+  <div id="stars">
+  <span id="star1">★</span>
+  <p id="c5"></p>
+  <span id="star2">★</span>
+  <p id="c4"></p>
+  <span id="star3">★</span>
+  <p id="c3"></p>
+  <span id="star4">★</span>
+  <p id="c2"></p>
+  <span id="star5">★</span>
+  <p id="c1"></p>
+    
+</div>
+ <span id="s">0</span>
+  <div id="bak"></div>
+
+  <div id="box">
+    <video id="bagvideo" autoplay muted playsinline>
+        <source src="rank.mp4" type="video/mp4">
+    </video>
+    <button id="startBtn">click here</button>
+</div>
+    <audio id="Sound">
+  <source src="end vedio.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="starsound">
+  <source src="extracted_audio.mp3" type="audio/mpeg">
+  </audio>
+  <img id="menu" src="menu.png">
+  <script>
+  var str1=document.getElementById("star1");
+  var str2=document.getElementById("star2");
+  var str3=document.getElementById("star3");
+  var str4=document.getElementById("star4");
+  var str5=document.getElementById("star5");
+    var com5=document.getElementById("c5");
+  var com4=document.getElementById("c4");
+  var com3=document.getElementById("c3");
+  var com2=document.getElementById("c2");
+  var com1=document.getElementById("c1");
+
+    
+// ==========================
+// GET FINAL SCORE
+// ==========================
+
+let score = Number(localStorage.getItem("s")) || 0;
+
+// Display final score
+document.getElementById("s").textContent = score;
+
+
+// ==========================
+// SHOW COMMENT
+// ==========================
+
+function comment() {
+
+    if (score <= 2) {
+        str1.style.color = "gold";
+        str1.style.textShadow =
+            "0 0 5px white, 0 0 15px gold, 0 0 30px orange";
+
+  com5.innerHTML=`<h2 style="
+    text-align: center;
+    position: relative;
+    bottom: 220px;
+    margin: 0;
+    left: 20px;
+position: relative;
+font-family: 'Trebuchet MS', sans-serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #FFF5B7;
+    text-shadow:
+        0 0 4px #FFD700,
+        0 0 8px #FFD700,
+        1px 1px 3px rgba(0,0,0,0.8);serif;
+"> The Journey<br> begins!</h2><h3 style="
+text-align: center;
+    position: relative;
+    bottom: 200px;
+    margin: 0;
+    left: 20px;
+position: relative;
+font-family: 'Trebuchet MS', sans-serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #FFF5B7;
+    text-shadow:
+        0 0 4px #FFD700,
+        0 0 8px #FFD700,
+        1px 1px 3px rgba(0,0,0,0.8);serif;
+        ">Every Master Was Once a Beginner</h3>`;
+    }
+
+   else if (score <= 4) {
+        str2.style.color = "gold";
+        str2.style.textShadow =
+            "0 0 5px white, 0 0 15px gold, 0 0 30px orange";
+str1.style.color = "gold";
+        str1.style.textShadow =
+            "0 0 5px white, 0 0 15px gold, 0 0 30px orange";
+        com4.innerHTML = `
+            <h2 style="
+    position: relative;
+    bottom: 220px;
+    text-align: center;
+    left:27px;
+    font-size:25px;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #FFF5B7;
+    text-shadow:
+        0 0 4px #FFD700,
+        0 0 8px #FFD700,
+        1px 1px 3px rgba(0,0,0,0.8);serif;
+">
+    Well Tried!
+</h2>
+
+<h3 style="
+    position: relative;
+    top: -210px;
+    text-align: center;
+    font-size:20px;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #FFF5B7;
+    text-shadow:
+        0 0 4px #FFD700,
+        0 0 8px #FFD700,
+        1px 1px 3px rgba(0,0,0,0.8);serif;
+    left:20px;
+">
+    You Gave It Your Best!
+</h3>`
+    }
+
+  else if (score <= 6) {
+        str3.style.color = "gold";
+        str3.style.textShadow =
+            "0 0 5px white, 0 0 15px gold, 0 0 30px orange";
+str2.style.color = "gold";
+        str2.style.textShadow =
+            "0 0 5px white, 0 0 15px gold, 0 0 30px orange";
+str1.style.color = "gold";
+        str1.style.textShadow =
+            "0 0 5px white, 0 0 15px gold, 0 0 30px orange";
+        com3.innerHTML = `
+<h2 style="text-align:center; position:relative;
+left:27px;
+bottom:200px;
+font-size:25px;
+font-family: 'Trebuchet MS', sans-serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #FFF5B7;
+    text-shadow:
+        0 0 4px #FFD700,
+        0 0 8px #FFD700,
+        1px 1px 3px rgba(0,0,0,0.8);serif;
+">Great Job!</h2>
+<h3 style="text-align:center;
+position:relative;
+left:27px; bottom:180px;
+font-size:20px;
+font-family: 'Trebuchet MS', sans-serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #FFF5B7;
+    text-shadow:
+        0 0 4px #FFD700,
+        0 0 8px #FFD700,
+        1px 1px 3px rgba(0,0,0,0.8);serif;
+">You're Among the Best!</h3>
+`;
+  }
+
+   else if (score <= 8) {
+        str4.style.color = "gold";
+        str4.style.textShadow =
+            "0 0 5px white, 0 0 15px #ffd700, 0 0 30px orange";
+      str3.style.color = "gold";
+        str3.style.textShadow =
+            "0 0 5px white, 0 0 15px gold, 0 0 30px orange";
+str2.style.color = "gold";
+        str2.style.textShadow =
+            "0 0 5px white, 0 0 15px gold, 0 0 30px orange";
+str1.style.color = "gold";
+        str1.style.textShadow =
+            "0 0 5px white, 0 0 15px gold, 0 0 30px orange";
+
+        com2.innerHTML = `
+    <h2 style="
+        margin-left: 20px;
+        position: relative;
+        bottom: 200px;
+        word-spacing: 5px;
+        font-size: 30px;
+        font-family: 'Trebuchet MS', sans-serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #FFF5B7;
+    text-shadow:
+        0 0 4px #FFD700,
+        0 0 8px #FFD700,
+        1px 1px 3px rgba(0,0,0,0.8);serif;
+    ">
+        Legendary &nbsp;Warrior! 
+    </h2>
+`;
+    }
+
+    else if (score <= 10) {
+      
+        str5.style.color = "gold";
+        str5.style.textShadow =
+            "0 0 5px white, 0 0 15px gold, 0 0 30px orange";
+     str4.style.color = "gold";
+        str4.style.textShadow =
+            "0 0 5px white, 0 0 15px #ffd700, 0 0 30px orange";
+      str3.style.color = "gold";
+        str3.style.textShadow =
+            "0 0 5px white, 0 0 15px gold, 0 0 30px orange";
+str2.style.color = "gold";
+        str2.style.textShadow =
+            "0 0 5px white, 0 0 15px gold, 0 0 30px orange";
+str1.style.color = "gold";
+        str1.style.textShadow =
+            "0 0 5px white, 0 0 15px gold, 0 0 30px orange";        com1.innerHTML = `
+            <h2 style="
+            margin-left: 40px;                position:relative;                bottom:230px;
+            color:gold;
+            ">RAMPAGE!</h2><h3 style="
+            position:relative; bottom:220px; left:20px;
+             font-size:25px;
+            font-family: 'Trebuchet MS', sans-serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #FFF5B7;
+    text-shadow:
+        0 0 4px #FFD700,
+        0 0 8px #FFD700,
+        1px 1px 3px rgba(0,0,0,0.8);serif;gold;">you're a Quiz &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Master!</h3>
+        `;
+    }
+}
+
+
+    
+
+const btn = document.getElementById("startBtn");
+const video = document.getElementById("bgVideo");
+const bak = document.getElementById("bak");
+    const sta=document.getElementById("stars")
+    const vid=document.getElementById("bagvideo")
+    const
+bgsound=document.getElementById("Sound")
+    const
+strsound=document.getElementById("starsound")
+
+btn.addEventListener("click", () => {
+  //Runs the function
+     comment();
+  
+    // Hide button
+    btn.style.display = "none";
+  
+    vid.style.display = "none";
+  
+    // Play background video
+    video.play();
+  bgsound.play();
+
+//back to menu button
+  
+  const menu = document.getElementById("menu");
+setTimeout(()=>{
+  
+menu.style.visibility = "visible";
+menu.style.opacity = "1";
+  
+},10000)
+menu.addEventListener("click",(back)=>{
+  window.location.replace("index.html");
+  localStorage.clear();
+})
+
+  
+    // Show #bak after 3 seconds
+    setTimeout(() => {
+    
+    bak.style.visibility = "visible";
+    bak.style.opacity = "1";
+}, 2000);
+  
+    // Show stars after 8 seconds
+    setTimeout(() => {
+        sta.style.visibility = "visible";
+        sta.style.opacity = "1";
+        sta.style.transition = "opacity 3s ease";
+      strsound.play();
+    }, 7000);
+  setTimeout(() => {
+        sta.style.visibility = "visible";
+      strsound.play();
+    }, 6000);
+
+});
+    
+    
+  </script>
+</body>
+</html>
+

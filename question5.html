@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>exercise:5</title>
+<style>
+  #q5{
+  color: #fff714;
+  justify-content:center;
+  align-items: center;
+  position: relative;
+  right: -20px;
+  font-size: 20px;
+  font-family: Arial, sans-serif; 
+font-style: italic;
+font-weight: bold;
+}
+#a{
+  height:50px; width: 300px;
+  position: relative;
+  right: 30px;
+  border-radius: 15%;
+  border-block-color: grey;
+font-family: Arial, sans-serif; 
+font-style: italic;
+font-weight: bold;  
+}
+#b2{
+  height:50px; width: 300px;
+  position: relative;
+  top: 20px; right:30px;
+  border-radius: 15%;
+font-family: Arial, sans-serif; 
+font-style: italic;
+font-weight: bold;  
+}
+#c{
+   height:50px; width: 300px;
+   position: relative;
+   top:40px; right:30px;
+   border-radius: 15%;
+font-family: Arial, sans-serif; 
+font-style: italic;
+font-weight: bold;  
+}
+#d{
+  height:50px; width: 300px;
+position: relative;
+  top: 55px; right: 30px;
+border-radius: 20%;
+font-family: Arial, sans-serif; 
+font-style: italic;
+font-weight: bold;  }
+#bin{
+  position: relative;
+  bottom:11px;
+  left: 50px;
+  z-index: -1;
+}
+#u{
+
+  position: absolute;
+  top: 300px; right:2.5px;
+  height: 400px;width: 320px;
+}
+#whole{
+      background-image: url("IMG_20260718_161030.png");
+    background-size: cover;
+    background-position: top;
+    background-repeat: no-repeat;
+}
+
+#k{
+  position:relative;
+  z-index: 1;
+  color:white;
+  top: 65px; left: 296px;
+font-family: Arial, sans-serif; 
+font-style: italic;
+font-weight: bold;
+font-size: 20px;
+}
+#s{
+  color:gold;
+  position: relative;
+  left: 80px;
+  top:25px;
+  font-size:20px;
+}
+#box{
+    position: relative;
+    width: 100%;
+    height: 100vh;   /* or any height you want */
+    overflow: hidden;
+}
+
+#bgVideo{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#btn{
+    opacity: 0;
+    animation: showBtn 2s linear 4s forwards;
+
+    position: absolute;
+    top: 500px;
+    left: 90px;
+
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    
+}
+
+/* Resize the image */
+#btn img{
+    width: 200px;    /* Change this value */
+    height: auto;
+    display: block;
+}
+
+@keyframes showBtn{
+    to{
+        opacity: 1;
+    }
+}
+</style>
+</head>
+<body id="whole">
+    <p id="k"></p>
+    <span id="s"></span>
+<div id="u">
+  <p id="q5">What is a black hole?
+</p>
+  <button id="a">A) A completely dark planet
+</button>
+  <button id="b2">
+    B) A region of space with extremely strong gravity
+  </button>
+  <button id="c">
+ C) An empty region of space
+</button>
+  <button id="d">
+D) Number of moles</button>
+</div>
+  <audio id="answerSound">
+  <source src="answer.mp3" type="audio/mpeg">
+  </audio>
+    <audio id="wrongSound">
+  <source src="Wrong answer.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Intro Screen -->
+<div id="box">
+    <video id="bgVideo" autoplay muted playsinline>
+        <source src="VID-q5.mp4" type="video/mp4">
+    </video>
+
+    <button id="btn"><img src="click btn.png"></button>
+</div>
+
+<audio id="bgMusic">
+    <source src="countdown.mp3" type="audio/mpeg">
+</audio>
+<script>
+  const para = document.getElementById("k");
+const correctBtn = document.getElementById("b2");
+
+
+// ====================
+// TIMER
+// ====================
+
+function clock() {
+    let count = 10;
+
+    const interval = setInterval(timer, 1000);
+
+    function timer() {
+        console.log(count);
+        para.textContent = count;
+        count--;
+    }
+
+    setTimeout(() => {
+        clearInterval(interval);
+
+        console.log("Time over");
+
+        // Show correct answer
+        correctBtn.style.backgroundColor = "green";
+        correctBtn.style.color = "white";
+
+        // Go to question 6
+        setTimeout(() => {
+            window.location.replace("question6.html");
+        }, 2000);
+
+    }, 11000);
+}
+
+
+// Start timer
+const introBox = document.getElementById("box");
+const introBtn = document.getElementById("btn");
+const bgMusic = document.getElementById("bgMusic");
+
+introBtn.onclick = function () {
+
+    introBox.style.display = "none";
+
+    setTimeout(() => {
+          
+            bgMusic.play().catch(() => {});
+        }, 1000);
+
+    clock();
+ };
+
+
+// ====================
+// BUTTONS
+// ====================
+
+const btn1 = document.getElementById("a");
+const btn2 = document.getElementById("b2");
+const btn3 = document.getElementById("c");
+const btn4 = document.getElementById("d");
+
+const answer = document.getElementById("answerSound");
+const wrong = document.getElementById("wrongSound");
+  
+btn1.addEventListener("click", checkAnswer);
+btn2.addEventListener("click", checkAnswer);
+btn3.addEventListener("click", checkAnswer);
+btn4.addEventListener("click", checkAnswer);
+  let answered = false;
+
+
+
+
+// ====================
+// CHECK ANSWER
+// ====================
+
+function checkAnswer(event) {
+if (answered) return;
+
+    answered = true;
+
+    if (event.target.id === "b2") {
+
+        // Correct answer
+      btn2.disabled = true;
+
+        btn2.style.backgroundColor = "green";
+        btn2.style.color = "white";
+  answer.play().catch(() => {});
+        // Add score
+        scoreboard();
+
+    } else {
+
+        // Wrong answer
+        event.target.style.backgroundColor = "red";
+        event.target.style.color = "white";
+
+        // Show correct answer
+        btn2.style.backgroundColor = "green";
+        btn2.style.color = "white";
+      wrong.play().catch(() => {});
+    }
+        // Go to question 6
+        setTimeout(() => {
+            window.location.replace("question6.html");
+        }, 2000);
+    
+}
+
+
+// ====================
+// SCORE
+// ====================
+
+let score = Number(localStorage.getItem("s")) || 0;
+
+function scoreboard() {
+
+    score++;
+
+    localStorage.setItem("s", score);
+
+    document.getElementById("s").textContent = score;
+}
+</script>
+</body>
